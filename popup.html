@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jira Sprint Compare</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Jira Sprint Compare</h1>
+            <p>스프린트 상태 비교 및 변화 추적</p>
+        </header>
+        
+        <main>
+            <section class="sprint-selector">
+                <h2>스프린트 선택</h2>
+                <div class="form-group">
+                    <label for="sprintSelect">비교할 스프린트:</label>
+                    <select id="sprintSelect" class="sprint-dropdown">
+                        <option value="">스프린트를 선택하세요</option>
+                    </select>
+                </div>
+            </section>
+            
+            <section class="status-changes">
+                <h2>이전 상태 목록</h2>
+                <div id="statusChangesList" class="changes-list">
+                    <!-- 상태 변화 목록이 여기에 표시됩니다 -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html> 

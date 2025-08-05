@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Jira Sprint Compare",
+  "version": "1.0.0",
+  "description": "Jira 스프린트 간 상태 비교 및 변화 추적 확장프로그램",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.atlassian.net/*",
+    "https://*.jira.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.atlassian.net/jira/software/c/projects/*/boards/*/backlog*",
+        "https://*.jira.com/jira/software/c/projects/*/boards/*/backlog*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Jira Sprint Compare"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+} 

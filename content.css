@@ -1,0 +1,234 @@
+/* Jira Sprint Compare Content Styles */
+
+/* 상태 변화 표시 스타일 */
+.jira-status-change {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 5px;
+    transition: all 0.2s ease;
+}
+
+.jira-status-change.changed {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+    animation: pulse 2s infinite;
+}
+
+.jira-status-change .status-arrow {
+    margin: 0 3px;
+    color: #999;
+    font-size: 10px;
+}
+
+.jira-status-change .status-from {
+    color: #666;
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.jira-status-change .status-to {
+    color: #0052cc;
+    font-weight: 600;
+}
+
+.jira-status-tooltip {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #333;
+    color: white;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.jira-status-change:hover .jira-status-tooltip {
+    opacity: 1;
+}
+
+/* 상태 변화 애니메이션 */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 193, 7, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+    }
+}
+
+/* 비교 패널 스타일 */
+.jira-compare-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10000;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    border: 1px solid #e1e5e9;
+}
+
+.jira-compare-panel-header {
+    background: linear-gradient(135deg, #0052cc, #0065ff);
+    color: white;
+    padding: 15px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.jira-compare-panel-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.jira-compare-panel-close {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jira-compare-panel-content {
+    padding: 15px;
+}
+
+.jira-compare-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.jira-compare-stat {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.jira-compare-stat-label {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.jira-compare-stat-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0052cc;
+}
+
+.jira-compare-changes {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.jira-compare-change-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 12px;
+}
+
+.jira-compare-change-item:last-child {
+    border-bottom: none;
+}
+
+.jira-compare-change-status {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.jira-compare-change-key {
+    font-size: 10px;
+    color: #999;
+    margin-left: 10px;
+}
+
+/* 토글 버튼 스타일 */
+.jira-compare-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #0052cc;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,82,204,0.3);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+}
+
+.jira-compare-toggle:hover {
+    background: #0047b3;
+    transform: scale(1.1);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .jira-compare-panel {
+        width: calc(100vw - 40px);
+        right: 20px;
+        left: 20px;
+    }
+    
+    .jira-compare-toggle {
+        right: 10px;
+        top: 10px;
+    }
+}
+
+/* 스크롤바 스타일 */
+.jira-compare-changes::-webkit-scrollbar {
+    width: 4px;
+}
+
+.jira-compare-changes::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+}
+
+.jira-compare-changes::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 2px;
+}
+
+.jira-compare-changes::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+} 
